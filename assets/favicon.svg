@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="46" fill="#232035"/>
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#65ceff"/>
+      <stop offset="1" stop-color="#a28cf5"/>
+    </linearGradient>
+    <mask id="lower" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="185">
+      <rect width="200" height="185" fill="white"/>
+      <path d="M62 25 V78 Q62 81 59 86 L23 139 Q19 145 27 145 H139 L73 99 L165 69 Z" fill="none" stroke="black" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+    <mask id="upper" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="185">
+      <rect width="200" height="185" fill="white"/>
+      <path d="M118 74 V85 Q118 88 121 92 L135 110" fill="none" stroke="black" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g transform="translate(12 19) scale(.9)" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77 46 Q77 43 81 43 H114 Q118 43 118 47 V85 Q118 88 121 92 L170 153 Q174 159 166 159 H34 Q26 159 31 151 L77 88 V46" stroke="#a28cf5" mask="url(#lower)"/>
+    <path d="M62 25 V78 Q62 81 59 86 L23 139 Q19 145 27 145 H139 L73 99 L165 69 Z" stroke="url(#gradient)" mask="url(#upper)"/>
+    <path d="M118 74 V85 Q118 88 121 92 L135 110" stroke="#a28cf5"/>
+  </g>
+</svg>
