@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://botelholabs.com.br/sitemap.xml
