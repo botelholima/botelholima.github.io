@@ -2,34 +2,18 @@
   const figure = document.getElementById('identidade');
   if (!figure) return;
 
-  const phases = [
-    {
-      title: 'O desenho começa no frasco.',
-      description: 'A forma do Erlenmeyer representa a experimentação no desenvolvimento de software.',
-    },
-    {
-      title: 'B e L ganham forma.',
-      description: 'A haste e a base definem o L e preparam os ângulos do B.',
-    },
-    {
-      title: 'O código desenha o B.',
-      description: 'As diagonais reproduzem o gesto do sinal de maior (>) e completam o B.',
-    },
-    {
-      title: 'Tudo se encaixa.',
-      description: 'Os recortes entrelaçam os traços do laboratório, das iniciais e do código em um único símbolo.',
-    },
-  ];
-
   const steps = figure.querySelector('.identity-steps');
   const stepButtons = [...steps.querySelectorAll('[data-stage]')];
   const play = figure.querySelector('#identity-play');
   const playLabel = play.querySelector('span');
-  const title = figure.querySelector('#identity-title');
-  const description = figure.querySelector('#identity-description');
-  const count = figure.querySelector('#identity-count');
   const status = figure.querySelector('#identity-status');
   const copy = figure.querySelector('.identity-stage-copy');
+  const captions = [...copy.querySelectorAll('[data-caption]')];
+  const lastPhase = captions.length - 1;
+  const progress = figure.querySelector('.identity-progress span');
+  const phaseDurations = [2250, 2450, 2650, 2650];
+  const exitDuration = 160;
+  const rewindDuration = 440;
   const drawing = [...figure.querySelectorAll('[data-transition]')];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -40,7 +24,7 @@
     play: ['Reproduzir', 'Reproduzir a construção do símbolo'],
   };
 
-  let phase = 3;
+  let phase = lastPhase;
   let effects = [];
   let entered = false;
   let visible = false;
@@ -56,9 +40,9 @@
 
   function readStroke(element) {
     const style = getComputedStyle(element);
-    return element.dataset.transition === 'cut'
-      ? { opacity: style.opacity }
-      : { opacity: style.opacity, strokeDashoffset: style.strokeDashoffset };
+    return element.dataset.transition === 'draw'
+      ? { opacity: style.opacity, strokeDashoffset: style.strokeDashoffset }
+      : { opacity: style.opacity };
   }
 
   function clearEffects() {
@@ -74,39 +58,85 @@
 
     phase = next;
     figure.dataset.phase = String(next);
-    if (next < 0) return;
+    const targetProgress = (next + 1) / captions.length;
+    progress.style.setProperty('--progress', String(targetProgress));
+    if (next < 0) {
+      if (useAnimation) {
+        const fade = { duration: rewindDuration, easing: 'ease-in-out' };
+        drawing.forEach((element, index) => {
+          const first = from[index];
+          const kind = element.dataset.transition;
+          let last = first;
+          if (kind === 'shadow') last = readStroke(element);
+          if (kind === 'draw') last = { ...first, opacity: '0' };
+          effects.push(element.animate([first, last], fade));
+        });
+        effects.push(progress.animate([
+          { transform: 'scaleX(1)' },
+          { transform: 'scaleX(0)' },
+        ], fade));
+      }
+      return;
+    }
 
-    const detail = phases[next];
-    title.textContent = detail.title;
-    description.textContent = detail.description;
-    count.textContent = `0${next + 1} / 04`;
     stepButtons.forEach((button, index) => {
       button.setAttribute('aria-pressed', String(index === next));
+      captions[index].setAttribute('aria-hidden', String(index !== next));
     });
 
     if (announce) {
-      status.textContent = `${stepButtons[next].textContent}. ${detail.title} ${detail.description}`;
+      const caption = captions[next];
+      status.textContent = `${stepButtons[next].textContent}. ${caption.querySelector('h3').textContent} ${caption.querySelector('p').textContent}`;
     }
     if (!useAnimation) return;
 
     const to = drawing.map(readStroke);
+    const exits = drawing.map((element, index) => (
+      element.dataset.transition === 'draw' && from[index].opacity !== '0' && to[index].opacity === '0'
+    ));
+    const drawDelay = exits.includes(true) ? exitDuration : 0;
     drawing.forEach((element, index) => {
       const first = from[index];
       const last = to[index];
       if (first.opacity === last.opacity && first.strokeDashoffset === last.strokeDashoffset) return;
 
-      const cut = element.dataset.transition === 'cut';
+      const kind = element.dataset.transition;
+      if (exits[index]) {
+        effects.push(element.animate([first, { ...first, opacity: '0' }], {
+          duration: exitDuration,
+          easing: 'ease-out',
+        }));
+        return;
+      }
+
+      if (kind === 'shadow') {
+        effects.push(element.animate([first, last], {
+          duration: 390,
+          delay: next === lastPhase ? drawDelay + 620 : 0,
+          fill: 'backwards',
+          easing: 'ease-in-out',
+        }));
+        return;
+      }
+
+      const cut = kind === 'cut';
       effects.push(element.animate([first, last], {
-        duration: cut ? 660 : 880,
-        delay: next === 3 && cut ? 130 : 0,
+        duration: cut ? 670 : (next === 0 ? 1070 : 820),
+        delay: drawDelay + (next === lastPhase && cut ? 170 : Number(element.dataset.drawDelay || 0)),
         fill: 'backwards',
         easing: 'cubic-bezier(.22,.75,.27,1)',
       }));
     });
     effects.push(copy.animate([
-      { opacity: .62, transform: 'translateY(3px)' },
+      { opacity: .56, transform: 'translateY(6px)' },
       { opacity: 1, transform: 'translateY(0)' },
-    ], { duration: 300, easing: 'ease-out' }));
+    ], { duration: 420, easing: 'cubic-bezier(.22,.75,.27,1)' }));
+    if (sequenceActive) {
+      effects.push(progress.animate([
+        { transform: `scaleX(${next / captions.length})` },
+        { transform: `scaleX(${targetProgress})` },
+      ], { duration: phaseDurations[next], easing: 'linear' }));
+    }
   }
 
   function updateControl() {
@@ -137,14 +167,13 @@
 
   function playNext() {
     timer = null;
-    if (phase === 3) {
-      stopSequence();
-      updateControl();
-      return;
+    if (phase === lastPhase) {
+      renderPhase(-1);
+      remaining = rewindDuration;
+    } else {
+      renderPhase(phase + 1);
+      remaining = phaseDurations[phase];
     }
-
-    renderPhase(phase + 1);
-    remaining = phase === 3 ? 1200 : 3100;
     syncPlayback();
   }
 
@@ -155,7 +184,7 @@
     if (!wantsPlayback || !visible || document.hidden) {
       clearTimer();
       effects.forEach(effect => {
-        if (effect.playState === 'running') effect.pause();
+        if (effect.playState === 'running' || effect.pending) effect.pause();
       });
       return;
     }
@@ -174,13 +203,13 @@
     wantsPlayback = true;
     renderPhase(-1, { animate: false });
     renderPhase(0);
-    remaining = 3100;
+    remaining = phaseDurations[0];
     syncPlayback();
   }
 
   function handleEnvironment() {
     if (!allowsMotion()) {
-      if (sequenceActive) renderPhase(3, { animate: false });
+      if (sequenceActive) renderPhase(lastPhase, { animate: false });
       else clearEffects();
       stopSequence();
       updateControl();
@@ -203,7 +232,7 @@
   play.addEventListener('click', () => {
     entered = true;
     if (!allowsMotion()) {
-      renderPhase((phase + 1) % phases.length, { animate: false, announce: true });
+      renderPhase((phase + 1) % captions.length, { animate: false, announce: true });
       return;
     }
 
@@ -233,48 +262,4 @@
     visible = true;
     handleEnvironment();
   }
-})();
-
-(() => {
-  const preview = document.getElementById('lab-preview');
-  const controls = document.getElementById('lab-controls');
-  if (!preview || !controls) return;
-
-  const weight = controls.querySelector('#identity-weight');
-  const weightValue = controls.querySelector('#identity-weight-val');
-  const ends = controls.querySelector('#identity-round');
-  const brand = controls.querySelector('[name="lab-palette"][value="brand"]');
-  const reset = controls.querySelector('#identity-reset');
-  const status = controls.querySelector('#lab-status');
-
-  function updatePreview() {
-    const value = weight.valueAsNumber;
-    const bold = ends.value === 'bold';
-    const palette = controls.querySelector('[name="lab-palette"]:checked') || brand;
-    weightValue.value = String(value);
-    preview.dataset.palette = palette.value;
-    preview.dataset.round = ends.value;
-    preview.style.setProperty('--lab-weight', String(value + (bold ? 2 : 0)));
-    preview.style.setProperty('--lab-cut', String(value + (bold ? 12 : 9)));
-    preview.style.setProperty('--lab-cap', ends.value === 'soft' ? 'butt' : 'round');
-  }
-
-  weight.addEventListener('input', updatePreview);
-  ends.addEventListener('change', updatePreview);
-  controls.querySelectorAll('[name="lab-palette"]').forEach(radio => {
-    radio.addEventListener('change', updatePreview);
-  });
-
-  reset.addEventListener('click', () => {
-    weight.value = weight.defaultValue;
-    ends.selectedIndex = [...ends.options].findIndex(option => option.defaultSelected);
-    brand.checked = true;
-    updatePreview();
-    status.textContent = 'Acabamento original restaurado.';
-  });
-
-  controls.addEventListener('input', () => { status.textContent = ''; });
-  controls.addEventListener('change', () => { status.textContent = ''; });
-  controls.hidden = false;
-  updatePreview();
 })();

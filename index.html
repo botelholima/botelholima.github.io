@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Botelho Labs — Tecnologia que faz sentido</title>
   <meta name="description" content="Laboratório independente de software. Conheça a Botelho Labs e seus aplicativos desktop e extensões de navegador.">
-  <meta name="theme-color" content="#f8f7f4">
+  <meta name="theme-color" content="#f8f8fc">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -19,8 +19,10 @@
   <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/identity.css">
+  <link rel="stylesheet" href="assets/visuals.css">
   <script src="assets/interface.js" defer></script>
   <script src="assets/identity.js" defer></script>
+  <script src="assets/motion.js" defer></script>
 </head>
 <body id="inicio">
   <svg class="identity-definitions" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
@@ -64,23 +66,6 @@
     <symbol id="icon-evolve" viewBox="0 0 24 24">
       <path d="M20.3 9A8.5 8.5 0 0 0 5.8 6L3 9m0 0V4m0 5h5m-4.3 6a8.5 8.5 0 0 0 14.5 3L21 15m0 0v5m0-5h-5"/>
     </symbol>
-    <symbol id="icon-box" viewBox="0 0 24 24">
-      <path d="M3 7l9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7.5 5l9 4v3"/>
-    </symbol>
-    <symbol id="icon-rgb" viewBox="0 0 24 24">
-      <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
-      <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12.5h.01M10 12.5h.01M14 12.5h.01M18 12.5h.01M7.5 16h9"/>
-    </symbol>
-    <symbol id="icon-files" viewBox="0 0 24 24">
-      <path d="M7 7V4a1 1 0 0 1 1-1h7l5 5v9a1 1 0 0 1-1 1h-3M15 3v5h5"/>
-      <rect x="4" y="7" width="12" height="14" rx="1.5"/><path d="M7.5 12h5m-5 4h5"/>
-    </symbol>
-    <symbol id="icon-monitor" viewBox="0 0 24 24">
-      <rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M12 17v4m-4 0h8m-6-10 2-3 2 3-2 3-2-3Z"/>
-    </symbol>
-    <symbol id="icon-card" viewBox="0 0 24 24">
-      <rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M8 9v6m-3-3h6m3-1.5h4m-4 3h4"/>
-    </symbol>
   </svg>
 
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -94,7 +79,7 @@
         <a href="#inicio" aria-current="location">Início</a>
         <a href="#identidade">Identidade</a>
         <a href="#produtos">Produtos</a>
-        <a href="#laboratorio">Laboratório</a>
+        <a href="#laboratorio">Em foco</a>
         <a href="#sobre">Sobre</a>
       </nav>
       <div class="header-actions">
@@ -122,7 +107,7 @@
             <select id="pref-theme">
               <option value="light">Claro</option>
               <option value="dark">Escuro</option>
-              <option value="system">Seguir o sistema</option>
+              <option value="system" selected>Seguir o sistema</option>
             </select>
           </label>
           <label class="appearance-field" for="pref-font">
@@ -156,12 +141,12 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="lab-glyph" aria-hidden="true"></span>Laboratório de software independente</p>
-          <h1 id="hero-title">Tecnologia<br>que faz <em>sentido.</em></h1>
+          <p class="eyebrow"><span class="lab-glyph" aria-hidden="true"></span>Laboratório independente de software</p>
+          <h1 id="hero-title"><span>Tecnologia</span> <span>que faz</span> <em>sentido.</em></h1>
           <p class="hero-description">Criamos aplicativos e extensões para necessidades reais, da produtividade do dia a dia à gestão social.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#produtos">Ver produtos</a>
-            <a class="text-link" href="#sobre">Sobre o laboratório</a>
+            <a class="button button-secondary" href="#sobre">Sobre o laboratório</a>
           </div>
         </div>
         <figure class="identity-figure" id="identidade" data-phase="3" aria-labelledby="identity-heading" tabindex="-1">
@@ -177,6 +162,10 @@
             </button>
           </div>
           <div class="identity-diagram">
+            <div class="identity-light" aria-hidden="true"></div>
+            <div class="identity-guides" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="identity-corner identity-corner-start" aria-hidden="true"></span>
+            <span class="identity-corner identity-corner-end" aria-hidden="true"></span>
             <svg class="identity-mark" viewBox="5 8 185 170" role="img" aria-labelledby="identity-mark-title" focusable="false">
               <title id="identity-mark-title">Marca Botelho Labs, união de um Erlenmeyer, das iniciais B e L e do sinal de maior</title>
               <defs>
@@ -193,35 +182,71 @@
                   <use href="#brand-overlap" data-transition="cut" class="identity-cut" fill="none" stroke="black" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
                 </mask>
               </defs>
+              <g class="identity-shadow" data-transition="shadow" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <use href="#brand-flask" mask="url(#brand-lower)"/>
+                <use href="#brand-initials" mask="url(#brand-upper)"/>
+                <use href="#brand-overlap"/>
+              </g>
               <g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
                 <use href="#brand-flask" class="identity-flask" data-transition="draw" stroke="#7250cb" mask="url(#identity-cut-lower)"/>
                 <use href="#brand-initials" class="identity-initials" data-transition="draw" stroke="url(#identity-gradient)" mask="url(#identity-cut-upper)"/>
                 <use href="#brand-overlap" class="identity-overlap" data-transition="draw" stroke="#7250cb"/>
+                <path class="identity-letter-stroke identity-letter-l" data-transition="draw" pathLength="1" d="M62 25 V78 Q62 81 59 86 L23 139 Q19 145 27 145 H86" stroke="#e1a8ff"/>
+                <path class="identity-letter-stroke identity-letter-b" data-transition="draw" data-draw-delay="240" pathLength="1" d="M62 25 L165 69 L73 99 L139 145 H86" stroke="#72e2ff"/>
+                <path class="identity-code" data-transition="draw" pathLength="1" d="M62 25 L165 69 L73 99" stroke="#0079a6"/>
+                <path class="identity-code" data-transition="draw" data-draw-delay="145" pathLength="1" d="M73 99 L139 145 H27" stroke="#0079a6"/>
+              </g>
+              <g class="identity-letter-labels" aria-hidden="true" text-anchor="middle">
+                <text class="identity-letter-l" x="31" y="59">L</text>
+                <text class="identity-letter-b" x="169" y="119">B</text>
               </g>
             </svg>
-            <span class="identity-coordinate" aria-hidden="true"></span>
           </div>
           <figcaption class="identity-caption">
             <div class="identity-stage-copy">
-              <div class="identity-stage-title">
-                <h3 id="identity-title">Tudo se encaixa.</h3>
-                <span id="identity-count" aria-hidden="true">04 / 04</span>
+              <div data-caption aria-hidden="true">
+                <div class="identity-stage-title">
+                  <h3>O desenho começa no frasco.</h3>
+                  <span class="identity-count" aria-hidden="true">01 / 04</span>
+                </div>
+                <p>A forma do Erlenmeyer representa a experimentação no desenvolvimento de software.</p>
               </div>
-              <p id="identity-description">Os recortes entrelaçam os traços do laboratório, das iniciais e do código em um único símbolo.</p>
+              <div data-caption aria-hidden="true">
+                <div class="identity-stage-title">
+                  <h3>L e B ganham forma.</h3>
+                  <span class="identity-count" aria-hidden="true">02 / 04</span>
+                </div>
+                <p>O L em lilás marca a esquerda e a base. O B em azul desenha as duas pontas à direita.</p>
+              </div>
+              <div data-caption aria-hidden="true">
+                <div class="identity-stage-title">
+                  <h3>O sinal de maior.</h3>
+                  <span class="identity-count" aria-hidden="true">03 / 04</span>
+                </div>
+                <p>O sinal de maior (&gt;) aparece nos dois ângulos do B, como referência à programação.</p>
+              </div>
+              <div data-caption aria-hidden="false">
+                <div class="identity-stage-title">
+                  <h3>Tudo se encaixa.</h3>
+                  <span class="identity-count" aria-hidden="true">04 / 04</span>
+                </div>
+                <p>Os recortes entrelaçam os traços do laboratório, das iniciais e do código em um único símbolo.</p>
+              </div>
             </div>
+            <div class="identity-progress" aria-hidden="true"><span></span></div>
             <div class="identity-steps" role="group" aria-label="Etapas da construção" hidden>
               <button type="button" data-stage="0" aria-pressed="false">Laboratório</button>
               <button type="button" data-stage="1" aria-pressed="false">Identidade</button>
               <button type="button" data-stage="2" aria-pressed="false">Programação</button>
               <button type="button" data-stage="3" aria-pressed="true">Fusão</button>
             </div>
-            <span class="identity-sr" id="identity-status" role="status"></span>
+            <span class="sr-only" id="identity-status" role="status"></span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="method shell" aria-labelledby="method-title">
+    <section class="method shell" data-reveal aria-labelledby="method-title">
       <h2 id="method-title" class="sr-only">Build · Test · Evolve</h2>
       <ol class="method-steps">
         <li>
@@ -240,7 +265,7 @@
     </section>
 
     <section id="produtos" class="catalog shell" aria-labelledby="catalog-title">
-      <div class="section-heading catalog-heading">
+      <div class="section-heading catalog-heading" data-reveal>
         <div>
           <p class="eyebrow">Portfólio</p>
           <h2 id="catalog-title">Software em prática.</h2>
@@ -257,8 +282,10 @@
       <section class="product-group" data-product-group="desktop" aria-labelledby="desktop-title">
         <h3 id="desktop-title" class="group-title">Aplicativos desktop</h3>
         <div class="product-grid">
-          <article class="product product-cestas" data-kind="desktop" aria-labelledby="cestas-title">
-            <div class="product-icon"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg></div>
+          <article class="product product-cestas" data-reveal data-kind="desktop" aria-labelledby="cestas-title">
+            <div class="product-visual" aria-hidden="true">
+              <img class="product-brand-icon" src="assets/icons/cestas-lar/icone-128.png" srcset="assets/icons/cestas-lar/icone-128.png 1x, assets/icons/cestas-lar/icone-256.png 2x" width="128" height="128" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="product-copy">
               <p class="product-category">Gestão social</p>
               <h4 id="cestas-title">Sistema Cestas Lar</h4>
@@ -268,8 +295,10 @@
               </div>
             </div>
           </article>
-          <article class="product product-rgb" data-kind="desktop" aria-labelledby="rgb-title">
-            <div class="product-icon"><svg class="icon" aria-hidden="true"><use href="#icon-rgb"/></svg></div>
+          <article class="product product-rgb" data-reveal data-kind="desktop" aria-labelledby="rgb-title">
+            <div class="product-visual" aria-hidden="true">
+              <img class="product-brand-icon" src="assets/icons/rgb-studio/icone-128.png" srcset="assets/icons/rgb-studio/icone-128.png 1x, assets/icons/rgb-studio/icone-256.png 2x" width="128" height="128" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="product-copy">
               <p class="product-category">Personalização de hardware</p>
               <h4 id="rgb-title">RGB Studio</h4>
@@ -285,8 +314,10 @@
       <section class="product-group" data-product-group="extension" aria-labelledby="extension-title">
         <h3 id="extension-title" class="group-title">Extensões de navegador</h3>
         <div class="product-grid">
-          <article class="product product-minutas" data-kind="extension" aria-labelledby="minutas-title">
-            <div class="product-icon"><svg class="icon" aria-hidden="true"><use href="#icon-files"/></svg></div>
+          <article class="product product-minutas" data-reveal data-kind="extension" aria-labelledby="minutas-title">
+            <div class="product-visual" aria-hidden="true">
+              <img class="product-brand-icon" src="assets/icons/controle-minutas/icone-128.png" srcset="assets/icons/controle-minutas/icone-128.png 1x, assets/icons/controle-minutas/icone-256.png 2x" width="128" height="128" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="product-copy">
               <p class="product-category">Produtividade jurídica</p>
               <h4 id="minutas-title">Controle Pessoal de Minutas</h4>
@@ -296,8 +327,10 @@
               </div>
             </div>
           </article>
-          <article class="product product-screen" data-kind="extension" aria-labelledby="screen-title">
-            <div class="product-icon"><svg class="icon" aria-hidden="true"><use href="#icon-monitor"/></svg></div>
+          <article class="product product-screen" data-reveal data-kind="extension" aria-labelledby="screen-title">
+            <div class="product-visual" aria-hidden="true">
+              <img class="product-brand-icon" src="assets/icons/keep-screen-on/icone-128.png" srcset="assets/icons/keep-screen-on/icone-128.png 1x, assets/icons/keep-screen-on/icone-256.png 2x" width="128" height="128" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="product-copy">
               <p class="product-category">Produtividade</p>
               <h4 id="screen-title">Keep Screen On</h4>
@@ -308,8 +341,10 @@
               </div>
             </div>
           </article>
-          <article class="product product-sus" data-kind="extension" aria-labelledby="sus-title">
-            <div class="product-icon"><svg class="icon" aria-hidden="true"><use href="#icon-card"/></svg></div>
+          <article class="product product-sus" data-reveal data-kind="extension" aria-labelledby="sus-title">
+            <div class="product-visual" aria-hidden="true">
+              <img class="product-brand-icon" src="assets/icons/cartao-sus/icone-128.png" srcset="assets/icons/cartao-sus/icone-128.png 1x, assets/icons/cartao-sus/icone-256.png 2x" width="128" height="128" alt="" loading="lazy" decoding="async">
+            </div>
             <div class="product-copy">
               <p class="product-category">Utilidade digital</p>
               <h4 id="sus-title">Gerador de Cartão SUS</h4>
@@ -324,83 +359,114 @@
       </section>
     </section>
 
-    <section class="identity-lab-section shell" id="laboratorio" aria-labelledby="identity-lab-title" tabindex="-1">
-      <div class="identity-lab-heading">
-        <p class="identity-kicker">Laboratório visual</p>
-        <h2 id="identity-lab-title">Experimente o símbolo.</h2>
-        <p>Explore como espessura, extremidades e cor mudam a leitura do mesmo desenho.</p>
+    <section class="spotlight shell" id="laboratorio" aria-labelledby="spotlight-title" tabindex="-1">
+      <div class="section-heading spotlight-heading" data-reveal>
+        <h2 id="spotlight-title">Em foco</h2>
+        <div class="spotlight-actions">
+          <button class="spotlight-rotation" type="button" aria-controls="spotlight-panels" aria-label="Pausar a troca automática de projetos" hidden>Pausar</button>
+          <div class="spotlight-tabs" role="tablist" aria-label="Projetos em foco" hidden>
+            <button type="button" id="spotlight-tab-minutas" role="tab" aria-selected="true" aria-controls="spotlight-minutas">Controle de Minutas</button>
+            <button type="button" id="spotlight-tab-cestas" role="tab" aria-selected="false" aria-controls="spotlight-cestas" tabindex="-1">Cestas Lar</button>
+            <button type="button" id="spotlight-tab-rgb" role="tab" aria-selected="false" aria-controls="spotlight-rgb" tabindex="-1">RGB Studio</button>
+            <button type="button" id="spotlight-tab-screen" role="tab" aria-selected="false" aria-controls="spotlight-screen" tabindex="-1">Keep Screen On</button>
+            <button type="button" id="spotlight-tab-sus" role="tab" aria-selected="false" aria-controls="spotlight-sus" tabindex="-1">Cartão SUS</button>
+          </div>
+        </div>
       </div>
-      <div class="identity-lab-grid">
-        <div class="identity-lab-preview" id="lab-preview" data-palette="brand" data-round="rounded">
-          <svg viewBox="5 8 185 170" role="img" aria-labelledby="lab-mark-title" focusable="false">
-            <title id="lab-mark-title">Prévia do símbolo experimental</title>
-            <defs>
-              <linearGradient id="lab-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop class="lab-stop-start" stop-color="#0079a6"/>
-                <stop class="lab-stop-end" offset="1" stop-color="#7250cb"/>
-              </linearGradient>
-              <mask id="lab-cut-lower" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="185">
-                <rect width="200" height="185" fill="white"/>
-                <use class="lab-cut" href="#brand-initials" fill="none" stroke="black" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-              </mask>
-              <mask id="lab-cut-upper" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="185">
-                <rect width="200" height="185" fill="white"/>
-                <use class="lab-cut" href="#brand-overlap" fill="none" stroke="black" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-              </mask>
-            </defs>
-            <g class="lab-mark" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-              <use class="lab-part" href="#brand-flask" stroke="#7250cb" mask="url(#lab-cut-lower)"/>
-              <use href="#brand-initials" stroke="url(#lab-gradient)" mask="url(#lab-cut-upper)"/>
-              <use class="lab-part" href="#brand-overlap" stroke="#7250cb"/>
-            </g>
-          </svg>
-        </div>
-        <div class="identity-lab-controls" id="lab-controls" hidden>
-          <div class="identity-lab-field">
-            <div class="identity-lab-label">
-              <label for="identity-weight">Espessura</label>
-              <output id="identity-weight-val" for="identity-weight" aria-hidden="true">11</output>
+      <div class="spotlight-progress" aria-hidden="true" hidden><span></span></div>
+      <div class="spotlight-panels" id="spotlight-panels">
+        <article class="spotlight-panel product-minutas" id="spotlight-minutas" aria-labelledby="spotlight-name-minutas">
+          <div class="spotlight-copy">
+            <p class="eyebrow" id="spotlight-name-minutas">Controle Pessoal de Minutas</p>
+            <h3>Uma rotina, muitas minutas.</h3>
+            <p>Acompanhe o andamento pessoal das suas minutas no painel do PJe do TRT da 3ª Região.</p>
+            <ul class="spotlight-details">
+              <li>Classifique as minutas por status e filtre o que está pendente ou concluído.</li>
+              <li>Sincronize marcações criptografadas pelo Google Drive quando habilitar o recurso.</li>
+            </ul>
+            <div class="spotlight-links">
+              <a class="button button-secondary" href="https://controleminutas.botelholabs.com.br">Conhecer a extensão</a>
             </div>
-            <input id="identity-weight" type="range" min="7" max="15" value="11" step="1">
           </div>
-          <div class="identity-lab-field">
-            <label for="identity-round">Extremidades</label>
-            <select id="identity-round">
-              <option value="soft">Retas</option>
-              <option value="rounded" selected>Arredondadas</option>
-              <option value="bold">Mais acentuadas</option>
-            </select>
+          <div class="product-visual spotlight-product-visual" aria-hidden="true">
+            <img class="product-brand-icon" src="assets/icons/controle-minutas/icone-256.png" width="256" height="256" alt="" loading="lazy" decoding="async">
           </div>
-          <fieldset class="identity-lab-field identity-lab-palettes">
-            <legend>Paleta</legend>
-            <div class="identity-palette-options">
-              <label>
-                <input type="radio" name="lab-palette" value="brand" checked>
-                <span class="identity-palette" data-swatch="brand">Azul e violeta</span>
-              </label>
-              <label>
-                <input type="radio" name="lab-palette" value="mono">
-                <span class="identity-palette" data-swatch="mono">Mono</span>
-              </label>
-              <label>
-                <input type="radio" name="lab-palette" value="emerald">
-                <span class="identity-palette" data-swatch="emerald">Esmeralda</span>
-              </label>
+        </article>
+        <article class="spotlight-panel product-cestas" id="spotlight-cestas" aria-labelledby="spotlight-name-cestas">
+          <div class="spotlight-copy">
+            <p class="eyebrow" id="spotlight-name-cestas">Sistema Cestas Lar</p>
+            <h3>Da doação à entrega.</h3>
+            <p>Aplicativo local para Windows criado para organizar o atendimento às famílias do Lar Encontro com Jesus.</p>
+            <ul class="spotlight-details">
+              <li>Organize doações, acompanhe lotes e validades e confira o que falta para montar as cestas.</li>
+              <li>Planeje as entregas e acompanhe a retirada por cada família.</li>
+            </ul>
+            <div class="spotlight-links">
+              <a class="button button-secondary" href="https://cestaslar.botelholabs.com.br">Conhecer o sistema</a>
             </div>
-          </fieldset>
-          <button class="identity-lab-reset" id="identity-reset" type="button">
-            <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 8a6 6 0 1 1 .5 5m-.5-9v4h4"/>
-            </svg>
-            Restaurar original
-          </button>
-          <p class="identity-sr" id="lab-status" role="status"></p>
-        </div>
+          </div>
+          <div class="product-visual spotlight-product-visual" aria-hidden="true">
+            <img class="product-brand-icon" src="assets/icons/cestas-lar/icone-256.png" width="256" height="256" alt="" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="spotlight-panel product-rgb" id="spotlight-rgb" aria-labelledby="spotlight-name-rgb">
+          <div class="spotlight-copy">
+            <p class="eyebrow" id="spotlight-name-rgb">RGB Studio</p>
+            <h3>A iluminação do seu jeito.</h3>
+            <p>Personalize a iluminação do seu notebook em um aplicativo desktop.</p>
+            <ul class="spotlight-details">
+              <li>Ajuste as cores da iluminação para combinar com seu espaço ou com a atividade do momento.</li>
+              <li>O projeto começou pelos notebooks Avell. A compatibilidade depende do modelo.</li>
+            </ul>
+            <div class="spotlight-links">
+              <a class="button button-secondary" href="https://rgbstudio.botelholabs.com.br">Conhecer o aplicativo</a>
+            </div>
+          </div>
+          <div class="product-visual spotlight-product-visual" aria-hidden="true">
+            <img class="product-brand-icon" src="assets/icons/rgb-studio/icone-256.png" width="256" height="256" alt="" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="spotlight-panel product-screen" id="spotlight-screen" aria-labelledby="spotlight-name-screen">
+          <div class="spotlight-copy">
+            <p class="eyebrow" id="spotlight-name-screen">Keep Screen On</p>
+            <h3>A tela precisa ficar ligada?</h3>
+            <p>Mantenha a tela ativa quando você passa um tempo sem tocar no teclado ou no mouse.</p>
+            <ul class="spotlight-details">
+              <li>Útil ao apresentar slides ou consultar documentos durante uma conversa.</li>
+              <li>Também serve para leituras longas e tarefas que precisam ficar visíveis.</li>
+            </ul>
+            <div class="spotlight-links">
+              <a class="button button-secondary" href="https://keepscreenon.botelholabs.com.br">Conhecer a extensão</a>
+              <a class="button button-secondary" href="https://chromewebstore.google.com/detail/keep-screen-on/fglnmknjdelhoomlldjbggcnhclcaajo">Chrome Web Store</a>
+            </div>
+          </div>
+          <div class="product-visual spotlight-product-visual" aria-hidden="true">
+            <img class="product-brand-icon" src="assets/icons/keep-screen-on/icone-256.png" width="256" height="256" alt="" loading="lazy" decoding="async">
+          </div>
+        </article>
+        <article class="spotlight-panel product-sus" id="spotlight-sus" aria-labelledby="spotlight-name-sus">
+          <div class="spotlight-copy">
+            <p class="eyebrow" id="spotlight-name-sus">Gerador de Cartão SUS</p>
+            <h3>Um cartão a partir dos seus dados.</h3>
+            <p>Utilitário de navegador para montar um cartão do SUS a partir das informações fornecidas.</p>
+            <ul class="spotlight-details">
+              <li>Projeto independente, sem vínculo oficial com o Ministério da Saúde.</li>
+            </ul>
+            <div class="spotlight-links">
+              <a class="button button-secondary" href="https://cartaosus.botelholabs.com.br">Conhecer a extensão</a>
+              <a class="button button-secondary" href="https://chromewebstore.google.com/detail/gerador-de-cart%C3%A3o-sus/cfkfhfmphloijdfhemfhjijnigpkdimf">Chrome Web Store</a>
+            </div>
+          </div>
+          <div class="product-visual spotlight-product-visual" aria-hidden="true">
+            <img class="product-brand-icon" src="assets/icons/cartao-sus/icone-256.png" width="256" height="256" alt="" loading="lazy" decoding="async">
+          </div>
+        </article>
       </div>
     </section>
 
     <section id="sobre" class="about shell" aria-labelledby="about-title">
-      <div class="about-panel">
+      <div class="about-panel" data-reveal>
+        <svg class="about-mark" viewBox="5 8 185 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".55"><use href="#brand-flask"/><use href="#brand-initials"/><use href="#brand-overlap"/></svg>
         <div>
           <p class="eyebrow">Sobre a Botelho Labs</p>
           <h2 id="about-title">Ideias próprias.<br>Soluções que evoluem.</h2>
@@ -423,14 +489,13 @@
         </a>
         <nav class="footer-nav" aria-label="Navegação do rodapé">
           <a href="#produtos">Produtos</a>
-          <a href="#laboratorio">Laboratório</a>
+          <a href="#laboratorio">Em foco</a>
           <a href="#sobre">Sobre</a>
           <a href="https://github.com/botelholima/botelholima.github.io">Código do portal</a>
         </nav>
       </div>
       <div class="footer-meta">
         <span>© 2026 Botelho Labs</span>
-        <span>Portal institucional · 0.6</span>
       </div>
     </div>
   </footer>

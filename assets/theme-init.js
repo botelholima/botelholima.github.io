@@ -7,7 +7,7 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const prefix = 'botelho-';
   const defaults = {
-    theme: 'light',
+    theme: 'system',
     font: 'normal',
     contrast: 'false',
     motion: 'on',
@@ -57,7 +57,7 @@
       }
     }
     if (themeColor) {
-      themeColor.content = settings.theme === 'dark' ? '#15151c' : '#f8f7f4';
+      themeColor.content = settings.theme === 'dark' ? '#100f1b' : '#f8f8fc';
     }
     document.dispatchEvent(new CustomEvent('portal:preferences', { detail: settings }));
   }

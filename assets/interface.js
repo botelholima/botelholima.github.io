@@ -147,6 +147,8 @@
 
   function filterProducts(selected) {
     const category = selected.dataset.filter;
+    const changed = selected.getAttribute('aria-pressed') !== 'true';
+    const visibleCards = [];
     for (const button of filterButtons) {
       button.setAttribute('aria-pressed', String(button === selected));
     }
@@ -155,9 +157,14 @@
     for (const group of groups) {
       const visible = category === 'all' || group.dataset.productGroup === category;
       group.hidden = !visible;
-      if (visible) count += group.querySelectorAll('[data-kind]').length;
+      if (visible) {
+        const cards = group.querySelectorAll('[data-kind]');
+        count += cards.length;
+        if (changed) visibleCards.push(...cards);
+      }
     }
 
+    if (changed) document.dispatchEvent(new CustomEvent('portal:filter', { detail: visibleCards }));
     filterStatus.textContent = count === 1 ? '1 projeto exibido' : `${count} projetos exibidos`;
   }
 
@@ -165,4 +172,145 @@
     button.addEventListener('click', () => filterProducts(button));
   }
   filters.hidden = false;
+
+  const spotlight = document.querySelector('.spotlight');
+  const tabList = spotlight.querySelector('.spotlight-tabs');
+  const panelArea = spotlight.querySelector('.spotlight-panels');
+  const rotationControl = spotlight.querySelector('.spotlight-rotation');
+  const progress = spotlight.querySelector('.spotlight-progress');
+  const progressBar = progress.firstElementChild;
+  const projectTabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+  const projectPanels = projectTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const rotationDuration = 18000;
+  const canObserve = 'IntersectionObserver' in window;
+  let activeProject = 0;
+  let wantsRotation = true;
+  let sectionVisible = false;
+  let pointerOverPanel = false;
+  let timer = null;
+  let deadline = 0;
+  let remaining = rotationDuration;
+  let progressAnimation = null;
+
+  function stopRotationClock() {
+    if (timer !== null) {
+      remaining = Math.max(0, deadline - performance.now());
+      window.clearTimeout(timer);
+      timer = null;
+    }
+    progressAnimation?.cancel();
+    progressAnimation = null;
+    progressBar.style.transform = `scaleX(${1 - remaining / rotationDuration})`;
+  }
+
+  function syncRotation() {
+    const rotationAvailable = canObserve && document.documentElement.dataset.motion === 'full';
+    rotationControl.hidden = !rotationAvailable;
+    progress.hidden = !rotationAvailable;
+    rotationControl.textContent = wantsRotation ? 'Pausar' : 'Retomar';
+    rotationControl.setAttribute('aria-label', wantsRotation ? 'Pausar a troca automática de projetos' : 'Retomar a troca automática de projetos');
+
+    if (!rotationAvailable || !wantsRotation || !sectionVisible || pointerOverPanel || document.hidden) {
+      stopRotationClock();
+      return;
+    }
+    if (timer !== null) return;
+
+    if (typeof progressBar.animate === 'function') {
+      progressAnimation = progressBar.animate([
+        { transform: progressBar.style.transform },
+        { transform: 'scaleX(1)' },
+      ], { duration: remaining, fill: 'forwards' });
+    }
+    deadline = performance.now() + remaining;
+    timer = window.setTimeout(() => {
+      timer = null;
+      showProject((activeProject + 1) % projectTabs.length);
+    }, remaining);
+  }
+
+  function showProject(index) {
+    stopRotationClock();
+    activeProject = index;
+    remaining = rotationDuration;
+    progressBar.style.transform = 'scaleX(0)';
+    projectTabs.forEach((tab, position) => {
+      const active = index === position;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      projectPanels[position].toggleAttribute('inert', !active);
+      projectPanels[position].setAttribute('aria-hidden', String(!active));
+    });
+    syncRotation();
+  }
+
+  function selectProject(index) {
+    wantsRotation = false;
+    showProject(index);
+  }
+
+  projectTabs.forEach((tab, index) => {
+    const panel = projectPanels[index];
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+    tab.addEventListener('click', () => selectProject(index));
+  });
+
+  tabList.addEventListener('keydown', (event) => {
+    const index = projectTabs.indexOf(event.target);
+    if (index === -1) return;
+
+    const destinations = {
+      ArrowLeft: (index + projectTabs.length - 1) % projectTabs.length,
+      ArrowRight: (index + 1) % projectTabs.length,
+      Home: 0,
+      End: projectTabs.length - 1,
+    };
+    const next = destinations[event.key];
+    if (!Number.isInteger(next)) return;
+
+    event.preventDefault();
+    selectProject(next);
+    projectTabs[next].focus();
+  });
+
+  rotationControl.addEventListener('click', () => {
+    wantsRotation = !wantsRotation;
+    rotationControl.focus({ preventScroll: true });
+    syncRotation();
+  });
+
+  spotlight.addEventListener('focusin', (event) => {
+    if (tabList.contains(event.target) || panelArea.contains(event.target)) {
+      wantsRotation = false;
+      syncRotation();
+    }
+  });
+
+  panelArea.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    pointerOverPanel = true;
+    syncRotation();
+  });
+  panelArea.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    pointerOverPanel = false;
+    syncRotation();
+  });
+
+  if (canObserve) {
+    const threshold = .24;
+    const observer = new IntersectionObserver(([entry]) => {
+      sectionVisible = entry.isIntersecting && entry.intersectionRatio >= threshold;
+      syncRotation();
+    }, { threshold });
+    observer.observe(panelArea);
+  }
+  document.addEventListener('visibilitychange', syncRotation);
+  document.addEventListener('portal:preferences', syncRotation);
+
+  panelArea.dataset.enhanced = '';
+  showProject(0);
+  tabList.hidden = false;
 })();
